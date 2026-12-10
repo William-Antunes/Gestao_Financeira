@@ -38,7 +38,9 @@ O que se quer: ver o resumo do mês e para onde o dinheiro foi; acompanhar a evo
 - O dono baixa o extrato do Inter em PDF, OFX ou CSV. O app usa **OFX**.
 - Operações de ações vêm da Área do Investidor da B3, que exporta Excel (histórico desde novembro de 2019).
 - Cotações vêm de um serviço gratuito. No plano gratuito da brapi: atraso de cerca de 30 minutos, 3 meses de histórico, 1 ação por consulta. O limite mensal aparece como 1.000 ou 15.000 em páginas diferentes do próprio site; projetar para 1.000.
-- O celular pode ser Android ou iPhone (não informado).
+- O celular é **Android**.
+- O gráfico da carteira pode começar com 3 meses de histórico (decidido).
+- OFX do Inter conferido em um arquivo de exemplo: versão 1.02 (formato SGML antigo); declara charset 1252, mas o conteúdo lê como UTF-8; cada lançamento tem FITID (único dentro do arquivo), NAME e MEMO. Falta confirmar se o FITID se mantém entre exportações do mesmo período.
 
 - Hoje a carteira tem só ações brasileiras (informado pelo dono).
 
@@ -57,7 +59,7 @@ A PWA com dados no celular foi escolhida por atender o uso no celular e a preocu
 
 Interface em português, valores em reais. Barra inferior com duas áreas: **Gastos** e **Carteira**.
 
-Entrega em duas etapas, cada uma utilizável sozinha: primeiro Gastos, depois Carteira.
+Entrega em duas etapas, cada uma utilizável sozinha: primeiro Gastos, depois Carteira. **Por enquanto só a etapa 1 será planejada e construída.**
 
 ### Etapa 1: Gastos
 
