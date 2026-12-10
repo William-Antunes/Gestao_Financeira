@@ -96,6 +96,11 @@ describe('esquema', () => {
     await pool.query(lancamentoOfx.replace("'1', 1)", "'2', 2)"));
   });
 
+  test('recusa linha do extrato sem memo ou sem occurrence', async () => {
+    await recusa(lancamentoOfx.replace("'Compra'", 'NULL'), CONDICAO);
+    await recusa(lancamentoOfx.replace("'1', 1)", "'1', NULL)"), CONDICAO);
+  });
+
   test('aceita dois lançamentos manuais idênticos', async () => {
     await pool.query(lancamentoManual);
     await pool.query(lancamentoManual);
