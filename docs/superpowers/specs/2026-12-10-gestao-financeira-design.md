@@ -40,6 +40,8 @@ O que se quer: ver o resumo do mês e para onde o dinheiro foi; acompanhar a evo
 - Cotações vêm de um serviço gratuito. No plano gratuito da brapi: atraso de cerca de 30 minutos, 3 meses de histórico, 1 ação por consulta. O limite mensal aparece como 1.000 ou 15.000 em páginas diferentes do próprio site; projetar para 1.000.
 - O celular pode ser Android ou iPhone (não informado).
 
+- Hoje a carteira tem só ações brasileiras (informado pelo dono).
+
 ## Abordagens consideradas
 
 | Abordagem | Ganha | Perde |
@@ -59,7 +61,7 @@ Entrega em duas etapas, cada uma utilizável sozinha: primeiro Gastos, depois Ca
 
 ### Etapa 1: Gastos
 
-**Tela inicial (resumo do mês):** navegação entre meses, saldo do mês (receitas menos despesas), total de receitas, total de despesas, barras por categoria e botão "Importar extrato". Os lançamentos ficam a um toque.
+**Tela inicial (resumo do mês):** navegação entre meses, resultado do mês (receitas menos despesas, que não é o saldo da conta), total de receitas, total de despesas, barras por categoria e botão "Importar extrato". Os lançamentos ficam a um toque.
 
 **Importação:**
 - Lê o arquivo OFX do Inter.
@@ -84,13 +86,15 @@ Entrega em duas etapas, cada uma utilizável sozinha: primeiro Gastos, depois Ca
 - Importa a planilha de negociações da B3.
 - **(proposta)** Lançamento e correção manuais, inclusive de desdobramento, grupamento e bonificação.
 - **(proposta)** Proventos vêm da planilha de movimentação da B3 ou são lançados à mão.
+- **(proposta)** Cadastro de **posição inicial** (ação, quantidade, preço médio, data), para o que a planilha da B3 não explica: compras anteriores a novembro de 2019, transferências ou subscrições.
+- **(proposta)** Se a planilha trouxer um ativo que ainda não é suportado (FII, ETF, BDR), o app o ignora e avisa que ele não está nos totais.
 - **(proposta)** Códigos do mercado fracionário (PETR4F) contam como a ação normal (PETR4).
 - Reimportar não duplica operações.
 
 **(proposta) Cálculos:**
 - Preço médio ponderado das compras.
 - Lucro em aberto: valor atual menos o custo das ações que ainda estão na carteira.
-- Rentabilidade: (lucro em aberto + lucro realizado + proventos) dividido pelo total comprado. É uma conta simples, que não pondera pelo tempo.
+- Rentabilidade: (lucro em aberto + lucro realizado + proventos) dividido pelo total comprado. É uma conta simples, que não pondera pelo tempo, e pode ser diferente da que o Inter mostra.
 
 **Cotações:**
 - Consultadas ao abrir a carteira e por botão de atualizar, respeitando o limite do serviço.
