@@ -57,7 +57,7 @@ O dono escolheu o PostgreSQL em servidor na nuvem. A interface continua sendo um
 - **Interface:** PWA instalável. **(proposta)** TypeScript, React e Vite.
 - **Backend:** API que é a única a falar com o banco. **(proposta)** TypeScript com Node.
 - **Banco:** PostgreSQL. **(proposta)** Sem Prisma nem outro ORM: SQL escrito à mão, incluindo tabelas, restrições, consultas e migrações versionadas. Valores em `numeric`.
-- **(proposta) Divisão do trabalho:** o dono escreve o SQL, com orientação e revisão do assistente; o assistente faz as telas, o backend em volta e a leitura do OFX. O plano deve dar ao dono uma tarefa de SQL de cada vez, com o que ela precisa fazer e como testar.
+- **Divisão do trabalho:** o dono quer participar da construção do backend para entender o todo. Ele escreve o SQL e o código do backend, com orientação e revisão do assistente. **(proposta)** O assistente faz as telas, a configuração inicial do projeto e a leitura do arquivo OFX, explicando como se ligam ao backend. O plano deve dar ao dono uma tarefa pequena de cada vez, com o que fazer, o que aprender com ela e como testar.
 - **Desenvolvimento:** PostgreSQL no computador do dono, com dados inventados. Dados reais só vão para a nuvem depois que o login e a proteção estiverem prontos.
 
 ## Como funciona
