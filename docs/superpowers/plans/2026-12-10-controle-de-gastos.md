@@ -51,7 +51,7 @@ web/src/                   telas
 
 ---
 
-### Tarefa 1 [Claude]: Estrutura do projeto
+### Task 1: [Claude] Estrutura do projeto
 
 **Files:** `package.json` (workspaces `api`, `web`), `shared/types.ts`, `api/{package.json,tsconfig.json,vitest.config.ts,.env.example}`, `api/src/{app.ts,server.ts}`, `api/test/health.test.ts`, `.gitignore`
 
@@ -73,7 +73,7 @@ export function buildApp(pool: pg.Pool): FastifyInstance;
 - [ ] Run: `npm test -w api`. Expected: 1 passando.
 - [ ] Commit `chore: estrutura do projeto`.
 
-### Tarefa 2 [Você]: Bancos locais, conexão e migrações
+### Task 2: [Você] Bancos locais, conexão e migrações
 
 **Aprende:** papéis e permissões, pool de conexões, transações (`BEGIN`/`COMMIT`/`ROLLBACK`).
 
@@ -93,7 +93,7 @@ export async function resetDb(pool: pg.Pool): Promise<void>; // helpers.ts
 - [ ] Implementar. Dica: uma transação por arquivo, no mesmo `client`; `pg.types.setTypeParser` para o tipo `date` (OID 1082).
 - [ ] Run: todos passam. Commit `feat: conexão e migrações`.
 
-### Tarefa 3 [Você]: Esquema do banco
+### Task 3: [Você] Esquema do banco
 
 **Aprende:** modelagem, chaves, `CHECK`, `UNIQUE` composto, `ON DELETE`, índices.
 
@@ -114,7 +114,7 @@ category_rules(description_key primary key, category_id)
 - [ ] Implementar. Dica: `UNIQUE` parcial (índice com `WHERE source = 'ofx'`).
 - [ ] Run: todos passam. Commit `feat: esquema inicial`.
 
-### Tarefa 4 [Claude]: Leitura do OFX e sugestão de categoria
+### Task 4: [Claude] Leitura do OFX e sugestão de categoria
 
 **Files:** `api/src/ofx/parse.ts`, `api/src/categorize.ts`, `api/test/ofx.test.ts`, `api/test/categorize.test.ts`, `api/test/fixtures/extrato.ofx`
 
@@ -135,7 +135,7 @@ OFX 1.02 (SGML). Decodificar como UTF-8 estrito e, se falhar, como windows-1252.
 - [ ] Rodar e ver falhar; implementar; rodar e ver passar. Conferir também o arquivo de `amostras/` localmente, mostrando só a contagem.
 - [ ] Commit `feat: leitura do OFX`.
 
-### Tarefa 5 [Você]: Login e sessões
+### Task 5: [Você] Login e sessões
 
 **Aprende:** hash de senha, token de sessão, expiração, cookies.
 
@@ -149,7 +149,7 @@ OFX 1.02 (SGML). Decodificar como UTF-8 estrito e, se falhar, como windows-1252.
 - [ ] Implementar: `argon2` para a senha, `crypto.randomBytes(32)` para o token, SHA-256 do token em `sessions`, validade de 30 dias, `@fastify/cookie`, `@fastify/rate-limit`. `Secure` quando `NODE_ENV=production`.
 - [ ] Run: passam. Commit `feat: login`.
 
-### Tarefa 6 [Você]: Categorias e lançamentos
+### Task 6: [Você] Categorias e lançamentos
 
 **Aprende:** `INSERT/UPDATE/DELETE ... RETURNING`, filtro por intervalo de datas, validação, códigos HTTP.
 
@@ -166,7 +166,7 @@ OFX 1.02 (SGML). Decodificar como UTF-8 estrito e, se falhar, como windows-1252.
 - [ ] Implementar. Dica: `date >= $1 AND date < $1::date + interval '1 month'`.
 - [ ] Run: passam. Commit `feat: categorias e lançamentos`.
 
-### Tarefa 7 [Você]: Importação e regras
+### Task 7: [Você] Importação e regras
 
 **Aprende:** inserção em lote numa transação, `ON CONFLICT`, upsert, `JOIN`.
 
@@ -186,7 +186,7 @@ OFX 1.02 (SGML). Decodificar como UTF-8 estrito e, se falhar, como windows-1252.
 - [ ] Implementar. `occurrence` = posição entre as linhas de mesmos `date, amount, memo` no arquivo.
 - [ ] Run: passam. Commit `feat: importação do extrato`.
 
-### Tarefa 8 [Você]: Resumo do mês
+### Task 8: [Você] Resumo do mês
 
 **Aprende:** `SUM`, `GROUP BY`, `FILTER`, `LEFT JOIN`, `COALESCE`.
 
@@ -200,7 +200,7 @@ Regras: `income` soma os positivos e `expense` os negativos (devolvido positivo)
 - [ ] Implementar com a soma feita no SQL.
 - [ ] Run: passam. Commit `feat: resumo do mês`.
 
-### Tarefa 9 [Claude]: Interface: login e resumo
+### Task 9: [Claude] Interface: login e resumo
 
 **Files:** `web/` (Vite + React), `web/src/{api.ts,App.tsx,pages/Login.tsx,pages/Resumo.tsx}`, testes ao lado
 
@@ -212,7 +212,7 @@ Regras: `income` soma os positivos e `expense` os negativos (devolvido positivo)
 - [ ] Implementar a tela A aprovada: ‹ mês ›, resultado, receitas, despesas, barras, "Importar extrato", barra inferior Gastos / Carteira ("em breve").
 - [ ] Rodar testes; abrir no navegador em largura de celular. Commit `feat: tela de resumo`.
 
-### Tarefa 10 [Claude]: Interface: lançamentos e importação
+### Task 10: [Claude] Interface: lançamentos e importação
 
 **Files:** `web/src/pages/{Lancamentos.tsx,Importar.tsx,Categorias.tsx}`, testes ao lado
 
@@ -222,7 +222,7 @@ Regras: `income` soma os positivos e `expense` os negativos (devolvido positivo)
 - [ ] Implementar; após importar, avisar para apagar o arquivo baixado.
 - [ ] Rodar testes; percorrer o fluxo com a fixture. Commit `feat: lançamentos e importação`.
 
-### Tarefa 11 [Você]: Backup e restauração
+### Task 11: [Você] Backup e restauração
 
 **Aprende:** exportação, restauração em transação, sequências, `pg_dump`/`pg_restore`.
 
@@ -234,7 +234,7 @@ Regras: `income` soma os positivos e `expense` os negativos (devolvido positivo)
 - [ ] Implementar. Dica: `setval(pg_get_serial_sequence(...), ...)`.
 - [ ] Run: passam. Depois, fazer um `pg_dump` do banco local e restaurar em um banco novo. Commit `feat: backup`.
 
-### Tarefa 12 [Você, com guia]: PWA e publicação
+### Task 12: [Você, com guia] PWA e publicação
 
 **Aprende:** variáveis de ambiente, TLS com o banco, migrações em produção.
 
