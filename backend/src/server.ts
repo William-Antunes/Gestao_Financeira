@@ -2,7 +2,7 @@ import { buildApp } from './app.js';
 import { createPool } from './db.js';
 
 const url = process.env.DATABASE_URL;
-if (!url) throw new Error('Defina DATABASE_URL (veja api/.env.example)');
+if (!url) throw new Error('Defina DATABASE_URL (veja backend/.env.example)');
 
 const app = buildApp(createPool(url));
 

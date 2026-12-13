@@ -8,5 +8,5 @@ node_modules/
 dist/
 .env
 financeiro-backup-*.json
-!api/test/fixtures/*.ofx
-api/treino/
+!backend/test/fixtures/*.ofx
+backend/treino/

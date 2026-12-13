@@ -2,7 +2,7 @@
   "name": "projeto-financeiro",
   "private": true,
   "type": "module",
-  "workspaces": ["api", "web"],
+  "workspaces": ["backend", "frontend"],
   "scripts": {
     "test": "npm test --workspaces --if-present",
     "typecheck": "npm run typecheck --workspaces --if-present"

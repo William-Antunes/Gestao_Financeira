@@ -10,11 +10,11 @@
 
 **Tech Stack:** Node 22, TypeScript, Fastify, `pg`, argon2, PostgreSQL 16, Vitest, React, Vite, vite-plugin-pwa, npm workspaces.
 
-**Spec:** `docs/superpowers/specs/2026-12-10-gestao-financeira-design.md`
+**Spec:** `docs/especificacao/2026-12-10-gestao-financeira-design.md`
 
 ## Global Constraints
 
-- Sem Prisma nem outro ORM; migrações SQL versionadas em `api/migrations/`.
+- Sem Prisma nem outro ORM; migrações SQL versionadas em `backend/migrations/`.
 - Valores em `numeric(12,2)`; trafegam na API como texto com 2 casas (`"-12.34"`), nunca como `number` somado em JavaScript.
 - Datas em `date`; trafegam como `"YYYY-MM-DD"`; mês como `"YYYY-MM"`.
 - Toda consulta parametrizada (`$1`, `$2`); nunca montar SQL concatenando entrada.
@@ -37,47 +37,47 @@
 ## Arquivos
 
 ```
-shared/types.ts            tipos usados pela API e pela interface
-api/migrations/*.sql       esquema do banco
-api/src/{app,server,db,migrate}.ts
-api/src/routes/{auth,categories,transactions,summary,imports,export}.ts
-api/src/repositories/*.ts  todo o SQL das rotas, um arquivo por assunto
-api/src/ofx/parse.ts       leitura do OFX
-api/src/categorize.ts      normalização e sugestão por palavra-chave
-api/scripts/{create-user,restore}.ts
-api/test/                  testes e fixtures com dados inventados
-web/src/                   telas
+backend/src/types.ts            tipos usados pela API e pela interface
+backend/migrations/*.sql       esquema do banco
+backend/src/{app,server,db,migrate}.ts
+backend/src/routes/{auth,categories,transactions,summary,imports,export}.ts
+backend/src/repositories/*.ts  todo o SQL das rotas, um arquivo por assunto
+backend/src/ofx/parse.ts       leitura do OFX
+backend/src/categorize.ts      normalização e sugestão por palavra-chave
+backend/scripts/{create-user,restore}.ts
+backend/test/                  testes e fixtures com dados inventados
+frontend/src/                   telas
 ```
 
 ---
 
 ### Task 1: [Claude] Estrutura do projeto
 
-**Files:** `package.json` (workspaces `api`, `web`), `shared/types.ts`, `api/{package.json,tsconfig.json,vitest.config.ts,.env.example}`, `api/src/{app.ts,server.ts}`, `api/test/health.test.ts`, `.gitignore`
+**Files:** `package.json` (workspaces `api`, `web`), `backend/src/types.ts`, `backend/{package.json,tsconfig.json,vitest.config.ts,.env.example}`, `backend/src/{app.ts,server.ts}`, `backend/test/health.test.ts`, `.gitignore`
 
 **Interfaces (Produces):**
 
 ```ts
-// shared/types.ts
+// backend/src/types.ts
 export type CategoryKind = 'despesa' | 'receita' | 'transferencia';
 export interface Category { id: number; name: string; kind: CategoryKind }
 export interface Transaction { id: number; date: string; amount: string; description: string; categoryId: number | null; source: 'ofx' | 'manual' }
 export interface Summary { income: string; expense: string; result: string; byCategory: { categoryId: number | null; name: string; total: string }[] }
 export interface ImportResult { imported: number; skipped: number; possibleDuplicates: { manual: Transaction; imported: Transaction }[] }
-// api/src/app.ts
+// backend/src/app.ts
 export function buildApp(pool: pg.Pool): FastifyInstance;
 ```
 
-- [ ] Criar a estrutura. Acrescentar ao `.gitignore`: `node_modules/`, `dist/`, `.env`, `financeiro-backup-*.json` e a exceção `!api/test/fixtures/*.ofx`.
+- [ ] Criar a estrutura. Acrescentar ao `.gitignore`: `node_modules/`, `dist/`, `.env`, `financeiro-backup-*.json` e a exceção `!backend/test/fixtures/*.ofx`.
 - [ ] Teste: `GET /api/health` responde 200 com `{ ok: true }`.
-- [ ] Run: `npm test -w api`. Expected: 1 passando.
+- [ ] Run: `npm test -w backend`. Expected: 1 passando.
 - [ ] Commit `chore: estrutura do projeto`.
 
 ### Task 2: [Você] Bancos locais, conexão e migrações
 
 **Aprende:** papéis e permissões, pool de conexões, transações (`BEGIN`/`COMMIT`/`ROLLBACK`).
 
-**Files:** `api/src/db.ts`, `api/src/migrate.ts`, `api/test/helpers.ts`, `api/test/migrate.test.ts`
+**Files:** `backend/src/db.ts`, `backend/src/migrate.ts`, `backend/test/helpers.ts`, `backend/test/migrate.test.ts`
 
 **Interfaces (Produces):**
 
@@ -87,9 +87,9 @@ export async function runMigrations(pool: pg.Pool, dir: string): Promise<string[
 export async function resetDb(pool: pg.Pool): Promise<void>; // helpers.ts
 ```
 
-- [ ] Criar no PostgreSQL um papel `financeiro` e os bancos `financeiro` e `financeiro_test`; preencher `api/.env`.
+- [ ] Criar no PostgreSQL um papel `financeiro` e os bancos `financeiro` e `financeiro_test`; preencher `backend/.env`.
 - [ ] [Claude] escreve os testes: aplica `.sql` em ordem de nome e registra em `schema_migrations`; segunda execução devolve `[]`; arquivo com erro não deixa nada aplicado dele; `resetDb` lança erro se `current_database()` não termina em `_test`.
-- [ ] Run: `npm test -w api`. Expected: os novos falham.
+- [ ] Run: `npm test -w backend`. Expected: os novos falham.
 - [ ] Implementar. Dica: uma transação por arquivo, no mesmo `client`; `pg.types.setTypeParser` para o tipo `date` (OID 1082).
 - [ ] Run: todos passam. Commit `feat: conexão e migrações`.
 
@@ -97,7 +97,7 @@ export async function resetDb(pool: pg.Pool): Promise<void>; // helpers.ts
 
 **Aprende:** modelagem, chaves, `CHECK`, `UNIQUE` composto, `ON DELETE`, índices.
 
-**Files:** `api/migrations/001_inicial.sql`, `api/test/schema.test.ts`
+**Files:** `backend/migrations/001_inicial.sql`, `backend/test/schema.test.ts`
 
 **Interfaces (Produces):** tabelas e colunas
 
@@ -116,7 +116,7 @@ category_rules(description_key primary key, category_id)
 
 ### Task 4: [Claude] Leitura do OFX e sugestão de categoria
 
-**Files:** `api/src/ofx/parse.ts`, `api/src/categorize.ts`, `api/test/ofx.test.ts`, `api/test/categorize.test.ts`, `api/test/fixtures/extrato.ofx`
+**Files:** `backend/src/ofx/parse.ts`, `backend/src/categorize.ts`, `backend/test/ofx.test.ts`, `backend/test/categorize.test.ts`, `backend/test/fixtures/extrato.ofx`
 
 **Interfaces (Produces):**
 
@@ -132,14 +132,14 @@ OFX 1.02 (SGML). Decodificar como UTF-8 estrito e, se falhar, como windows-1252.
 
 - [ ] Testes, com a fixture inventada: `parseOfx(fixture)[0]` é `{ fitid: '1', date: '2026-11-01', amount: '-12.34', name: 'PADARIA SÃO JOÃO', memo: 'Compra no debito: "PADARIA SÃO JOÃO"' }`; os mesmos bytes em windows-1252 dão o mesmo nome; `"20261101120000[-3:BRT]"` vira `2026-11-01`; `"-5"` vira `"-5.00"`; um PDF ou um OFX sem `STMTTRN` lança `OfxError`; um lançamento sem valor lança `OfxError` (nada é aproveitado pela metade).
 - [ ] Testes: `normalizeDescription('  Padaria   São João ')` é `'PADARIA SAO JOAO'`; `suggestCategory('SUPERMERCADO X', '-1.00')` é `'Mercado'`; `suggestCategory('FARMACIA X', '-1.00')` é `'Saúde'`; `suggestCategory('FULANO', '-1.00')` é `null`.
-- [ ] Rodar e ver falhar; implementar; rodar e ver passar. Conferir também o arquivo de `amostras/` localmente, mostrando só a contagem.
+- [ ] Rodar e ver falhar; implementar; rodar e ver passar. Conferir também o arquivo de `backend/amostras/` localmente, mostrando só a contagem.
 - [ ] Commit `feat: leitura do OFX`.
 
 ### Task 5: [Você] Login e sessões
 
 **Aprende:** hash de senha, token de sessão, expiração, cookies.
 
-**Files:** `api/src/routes/auth.ts`, `api/src/repositories/auth.ts`, `api/scripts/create-user.ts`, `api/test/auth.test.ts`; modificar `app.ts`
+**Files:** `backend/src/routes/auth.ts`, `backend/src/repositories/auth.ts`, `backend/scripts/create-user.ts`, `backend/test/auth.test.ts`; modificar `app.ts`
 
 **Interfaces:**
 - Consumes: `buildApp`, `resetDb`, tabelas `users` e `sessions`.
@@ -153,7 +153,7 @@ OFX 1.02 (SGML). Decodificar como UTF-8 estrito e, se falhar, como windows-1252.
 
 **Aprende:** `INSERT/UPDATE/DELETE ... RETURNING`, filtro por intervalo de datas, validação, códigos HTTP.
 
-**Files:** `api/src/routes/{categories,transactions}.ts`, `api/src/repositories/{categories,transactions}.ts`, testes correspondentes
+**Files:** `backend/src/routes/{categories,transactions}.ts`, `backend/src/repositories/{categories,transactions}.ts`, testes correspondentes
 
 **Interfaces (Produces):**
 - `GET /api/categories`; `POST /api/categories {name,kind}` → 201; `PATCH /api/categories/:id {name}`
@@ -170,7 +170,7 @@ OFX 1.02 (SGML). Decodificar como UTF-8 estrito e, se falhar, como windows-1252.
 
 **Aprende:** inserção em lote numa transação, `ON CONFLICT`, upsert, `JOIN`.
 
-**Files:** `api/src/routes/imports.ts`, `api/src/repositories/imports.ts`, `api/test/imports.test.ts`; modificar `transactions.ts`
+**Files:** `backend/src/routes/imports.ts`, `backend/src/repositories/imports.ts`, `backend/test/imports.test.ts`; modificar `transactions.ts`
 
 **Interfaces:**
 - Consumes: `parseOfx`, `normalizeDescription`, `suggestCategory`.
@@ -190,7 +190,7 @@ OFX 1.02 (SGML). Decodificar como UTF-8 estrito e, se falhar, como windows-1252.
 
 **Aprende:** `SUM`, `GROUP BY`, `FILTER`, `LEFT JOIN`, `COALESCE`.
 
-**Files:** `api/src/routes/summary.ts`, `api/src/repositories/summary.ts`, `api/test/summary.test.ts`
+**Files:** `backend/src/routes/summary.ts`, `backend/src/repositories/summary.ts`, `backend/test/summary.test.ts`
 
 **Interfaces (Produces):** `GET /api/summary?month=YYYY-MM` → `Summary`.
 
@@ -202,7 +202,7 @@ Regras: `income` soma os positivos e `expense` os negativos (devolvido positivo)
 
 ### Task 9: [Claude] Interface: login e resumo
 
-**Files:** `web/` (Vite + React), `web/src/{api.ts,App.tsx,pages/Login.tsx,pages/Resumo.tsx}`, testes ao lado
+**Files:** `frontend/` (Vite + React), `frontend/src/{api.ts,App.tsx,pages/Login.tsx,pages/Resumo.tsx}`, testes ao lado
 
 **Interfaces:**
 - Consumes: rotas das tarefas 5 e 8.
@@ -214,7 +214,7 @@ Regras: `income` soma os positivos e `expense` os negativos (devolvido positivo)
 
 ### Task 10: [Claude] Interface: lançamentos e importação
 
-**Files:** `web/src/pages/{Lancamentos.tsx,Importar.tsx,Categorias.tsx}`, testes ao lado
+**Files:** `frontend/src/pages/{Lancamentos.tsx,Importar.tsx,Categorias.tsx}`, testes ao lado
 
 **Interfaces:** Consumes: rotas das tarefas 6 e 7.
 
@@ -226,7 +226,7 @@ Regras: `income` soma os positivos e `expense` os negativos (devolvido positivo)
 
 **Aprende:** exportação, restauração em transação, sequências, `pg_dump`/`pg_restore`.
 
-**Files:** `api/src/routes/export.ts`, `api/scripts/restore.ts`, `api/test/backup.test.ts`; [Claude] acrescenta o botão na interface
+**Files:** `backend/src/routes/export.ts`, `backend/scripts/restore.ts`, `backend/test/backup.test.ts`; [Claude] acrescenta o botão na interface
 
 **Interfaces (Produces):** `GET /api/export` → JSON com `categories`, `transactions`, `categoryRules`; `restore(pool, data): Promise<void>`.
 
@@ -238,7 +238,7 @@ Regras: `income` soma os positivos e `expense` os negativos (devolvido positivo)
 
 **Aprende:** variáveis de ambiente, TLS com o banco, migrações em produção.
 
-**Files:** `web/vite.config.ts` e ícones ([Claude]); `api/src/app.ts` (servir `web/dist`); `docs/publicacao.md`
+**Files:** `frontend/vite.config.ts` e ícones ([Claude]); `backend/src/app.ts` (servir `frontend/dist`); `docs/publicacao.md`
 
 - [ ] [Claude] configura o `vite-plugin-pwa`, sem guardar respostas de `/api` em cache.
 - [ ] Juntos: escolher hospedagem gratuita do serviço e do PostgreSQL, conferindo na página oficial os limites atuais (pausa por inatividade, validade do banco, backups). Criar as contas é com você.

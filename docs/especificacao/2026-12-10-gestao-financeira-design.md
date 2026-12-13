@@ -34,7 +34,7 @@ Situação atual: os gastos não são anotados em lugar nenhum, e as ações sã
 ## Restrições
 
 - O app lê o extrato do Inter em **OFX**.
-- OFX conferido em um arquivo de exemplo (em `amostras/`, fora do git): versão 1.02 (formato SGML antigo); declara charset 1252, mas o conteúdo lê como UTF-8; cada lançamento tem FITID (único dentro do arquivo), NAME e MEMO. Falta confirmar se o FITID se mantém entre exportações do mesmo período.
+- OFX conferido em um arquivo de exemplo (em `backend/amostras/`, fora do git): versão 1.02 (formato SGML antigo); declara charset 1252, mas o conteúdo lê como UTF-8; cada lançamento tem FITID (único dentro do arquivo), NAME e MEMO. Falta confirmar se o FITID se mantém entre exportações do mesmo período.
 - Banco de dados: **PostgreSQL em um servidor na nuvem** (decidido).
 - Operações de ações vêm da Área do Investidor da B3, que exporta Excel (histórico desde novembro de 2019).
 - Cotações vêm de um serviço gratuito. No plano gratuito da brapi: atraso de cerca de 30 minutos, 3 meses de histórico, 1 ação por consulta. O limite mensal aparece como 1.000 ou 15.000 em páginas diferentes do próprio site; projetar para 1.000.
