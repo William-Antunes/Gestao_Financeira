@@ -8,7 +8,7 @@ Aplicação pessoal de gestão financeira para o celular: importa o extrato OFX 
 |---|---|
 | `backend/` | API em Node + TypeScript (Fastify) e banco PostgreSQL com SQL escrito à mão |
 | `frontend/` | Interface (PWA instalável no celular) |
-| `docs/` | Especificação, plano de construção, telas e guia de estudo |
+| `docs/` | Especificação e plano de construção |
 
 ## Rodando o backend
 
