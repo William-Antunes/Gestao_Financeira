@@ -9,3 +9,4 @@ dist/
 .env
 financeiro-backup-*.json
 !api/test/fixtures/*.ofx
+api/treino/
