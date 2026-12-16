@@ -19,7 +19,7 @@ const newBody = {
 
 const changesBody = { type: 'object', properties: fields } as const;
 
-const monthQuery = {
+export const monthQuery = {
   type: 'object',
   required: ['month'],
   properties: { month: { type: 'string', pattern: '^\\d{4}-(0[1-9]|1[0-2])$' } },
