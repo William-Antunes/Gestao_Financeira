@@ -4,3 +4,10 @@
 *.xlsx
 *.pdf
 amostras/
+node_modules/
+dist/
+.env
+financeiro-backup-*.json
+!backend/test/fixtures/*.ofx
+backend/treino/
+docs/aprendizado/
