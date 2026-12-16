@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import type { Summary } from '../../../backend/src/types.js';
 import { request, UnauthorizedError } from '../api.js';
+import { Backup } from '../Backup.js';
 import { formatMoney, monthLabel, shiftMonth } from '../format.js';
 import { Water } from '../Wave.js';
 
@@ -61,6 +62,7 @@ export function Resumo({ mes, onMes, onUnauthorized }: Props) {
         <div className="importar">
           <a className="principal" href="#/importar">Importar extrato</a>
           <a href="#/lancamentos">Ver lançamentos</a>
+          <Backup onUnauthorized={onUnauthorized} />
         </div>
       </main>
     </>
