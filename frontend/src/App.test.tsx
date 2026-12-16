@@ -25,6 +25,7 @@ beforeEach(() => {
   vi.setSystemTime(new Date(2026, 10, 15));
 });
 afterEach(() => {
+  window.location.hash = '';
   cleanup();
   fetchFalso.mockReset();
   vi.unstubAllGlobals();

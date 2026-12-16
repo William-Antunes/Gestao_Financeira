@@ -1,13 +1,18 @@
 import { useEffect, useState } from 'react';
 import type { Summary } from '../../../backend/src/types.js';
 import { request, UnauthorizedError } from '../api.js';
-import { formatMoney, monthLabel, shiftMonth, toMonth } from '../format.js';
+import { formatMoney, monthLabel, shiftMonth } from '../format.js';
 import { Water } from '../Wave.js';
 
 type Estado = { tipo: 'carregando' } | { tipo: 'erro' } | { tipo: 'pronto'; resumo: Summary };
 
-export function Resumo({ onUnauthorized }: { onUnauthorized: () => void }) {
-  const [mes, setMes] = useState(() => toMonth(new Date()));
+interface Props {
+  mes: string;
+  onMes: (mes: string) => void;
+  onUnauthorized: () => void;
+}
+
+export function Resumo({ mes, onMes, onUnauthorized }: Props) {
   const [estado, setEstado] = useState<Estado>({ tipo: 'carregando' });
   const [tentativa, setTentativa] = useState(0);
 
@@ -31,9 +36,9 @@ export function Resumo({ onUnauthorized }: { onUnauthorized: () => void }) {
     <>
       <main>
         <header className="mes">
-          <button aria-label="Mês anterior" onClick={() => setMes(shiftMonth(mes, -1))}>‹</button>
+          <button aria-label="Mês anterior" onClick={() => onMes(shiftMonth(mes, -1))}>‹</button>
           <h1 aria-live="polite">{monthLabel(mes)}</h1>
-          <button aria-label="Próximo mês" onClick={() => setMes(shiftMonth(mes, 1))}>›</button>
+          <button aria-label="Próximo mês" onClick={() => onMes(shiftMonth(mes, 1))}>›</button>
         </header>
 
         {/* O tanque fica sempre na tela, para a água deslizar de um mês ao outro. */}
@@ -54,15 +59,10 @@ export function Resumo({ onUnauthorized }: { onUnauthorized: () => void }) {
         {estado.tipo === 'pronto' && <Numeros resumo={estado.resumo} />}
 
         <div className="importar">
-          <button className="principal" disabled>Importar extrato</button>
-          <p>A importação pela tela chega na próxima etapa.</p>
+          <a className="principal" href="#/importar">Importar extrato</a>
+          <a href="#/lancamentos">Ver lançamentos</a>
         </div>
       </main>
-
-      <nav>
-        <span aria-current="page">Gastos</span>
-        <span className="em-breve">Carteira, em breve</span>
-      </nav>
     </>
   );
 }
