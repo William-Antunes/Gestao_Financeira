@@ -20,7 +20,9 @@ export function registerAuth(app: FastifyInstance, pool: pg.Pool): void {
 
   // Roda depois que o plugin de cookies já leu o cabeçalho, antes de cada rota.
   app.addHook('preHandler', async (req, reply) => {
-    if (PUBLIC_ROUTES.has(req.routeOptions.url ?? '')) return;
+    // Só a API exige login; as telas são públicas. Vale a rota que casou, não o texto do endereço.
+    const route = req.routeOptions.url ?? req.url;
+    if (!route.startsWith('/api/') || PUBLIC_ROUTES.has(route)) return;
 
     const token = req.cookies.session;
     const session = token ? await findValidSession(pool, hashToken(token)) : null;

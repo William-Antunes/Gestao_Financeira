@@ -8,19 +8,22 @@
     "create-user": "tsx --env-file=.env scripts/create-user.ts",
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
-    "restore": "tsx --env-file=.env scripts/restore.ts"
+    "restore": "tsx --env-file=.env scripts/restore.ts",
+    "start": "tsx src/server.ts",
+    "migrate:prod": "tsx scripts/migrate.ts"
   },
   "dependencies": {
     "@fastify/cookie": "^11.1.5",
     "@fastify/rate-limit": "^11.3.0",
+    "@fastify/static": "^11.0.0",
     "argon2": "^0.45.3",
     "fastify": "^5.12.8",
-    "pg": "^8.23.1"
+    "pg": "^8.23.1",
+    "tsx": "^4.23.15"
   },
   "devDependencies": {
     "@types/node": "^22.20.8",
     "@types/pg": "^8.23.1",
-    "tsx": "^4.23.15",
     "typescript": "^7.0.2",
     "vitest": "^5.1.2"
   }
