@@ -1,0 +1,19 @@
+# Diz ao Render como construir e ligar o app. As variáveis secretas são digitadas no painel.
+services:
+  - type: web
+    name: meus-gastos
+    runtime: node
+    plan: free
+    region: ohio
+    branch: controle-de-gastos
+    buildCommand: npm ci --include=dev && npm run build && npm run migrate:prod -w backend
+    startCommand: npm start
+    healthCheckPath: /api/health
+    autoDeploy: false
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        sync: false
