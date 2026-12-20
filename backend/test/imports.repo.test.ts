@@ -62,7 +62,7 @@ describe('importTransactions', () => {
   });
 
   test('se uma linha falha no meio, nada é gravado', async () => {
-    const grande = { ...cafe, amount: '99999999999.00' }; // não cabe em numeric(12,2)
+    const grande = { ...cafe, amount: '99999999999.00' };
     await expect(importTransactions(pool, [cafe, grande])).rejects.toMatchObject({ code: '22003' });
     expect(await contar()).toBe(0);
   });

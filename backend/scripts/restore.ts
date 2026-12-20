@@ -11,7 +11,6 @@ if (!url) throw new Error('Defina DATABASE_URL (veja backend/.env.example)');
 const arquivo = process.argv[2];
 if (!arquivo) throw new Error('Uso: npm run restore -w backend -- <arquivo-do-backup.json>');
 
-// O npm roda o script dentro de backend/; INIT_CWD é a pasta onde o comando foi digitado.
 const caminho = resolve(process.env.INIT_CWD ?? '.', arquivo);
 const backup = JSON.parse(await readFile(caminho, 'utf-8')) as Backup;
 

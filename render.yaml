@@ -1,4 +1,3 @@
-# Diz ao Render como construir e ligar o app. As variáveis secretas são digitadas no painel.
 services:
   - type: web
     name: meus-gastos

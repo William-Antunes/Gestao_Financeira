@@ -10,7 +10,6 @@ export function Backup({ onUnauthorized }: { onUnauthorized: () => void }) {
     setErro('');
     setSalvo(false);
     try {
-      // Pede antes de baixar: assim um erro vira aviso, e não um arquivo com a mensagem dentro.
       const dados = await request<unknown>('/api/export');
       const link = document.createElement('a');
       link.href = URL.createObjectURL(new Blob([JSON.stringify(dados)], { type: 'application/json' }));

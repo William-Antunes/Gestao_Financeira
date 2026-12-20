@@ -3,7 +3,6 @@ import { expect, test } from 'vitest';
 import { buildApp } from '../src/app.js';
 
 test('GET /api/health responde que o servidor está de pé', async () => {
-  // O Pool só conecta quando há consulta, e esta rota não consulta o banco.
   const pool = new pg.Pool();
   const app = buildApp(pool);
 

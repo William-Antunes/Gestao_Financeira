@@ -36,7 +36,6 @@ describe('banco e migrações', () => {
   });
 
   test('aplica os arquivos em ordem de nome e devolve os nomes', async () => {
-    // O 002 depende da tabela criada no 001; o .txt deve ser ignorado.
     await sql('002_b.sql', 'INSERT INTO a (id) VALUES (1);');
     await sql('001_a.sql', 'CREATE TABLE a (id int);');
     await sql('leia-me.txt', 'isto não é SQL');
@@ -72,7 +71,6 @@ describe('banco e migrações', () => {
   });
 
   test('resetDb recusa um banco que não termina em _test', async () => {
-    // Usa o banco "postgres", onde o usuário financeiro não consegue apagar nada.
     const outro = new URL(url);
     outro.pathname = '/postgres';
     const perigoso = createPool(outro.toString());

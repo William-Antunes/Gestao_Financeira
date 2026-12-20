@@ -11,7 +11,6 @@ beforeEach(async () => {
   pool = await freshDb();
   await seedUser(pool);
   app = buildApp(pool);
-  // Rota só dos testes: prova que o filtro de login protege qualquer rota nova.
   app.get('/api/protegida', async () => ({ ok: true }));
 });
 

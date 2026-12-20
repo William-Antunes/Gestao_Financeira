@@ -8,8 +8,8 @@ export interface Category {
 
 export interface Transaction {
   id: number;
-  date: string; // YYYY-MM-DD
-  amount: string; // "-12.34"
+  date: string;
+  amount: string;
   description: string;
   categoryId: number | null;
   source: 'ofx' | 'manual';

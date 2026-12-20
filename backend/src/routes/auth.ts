@@ -18,9 +18,7 @@ export function registerAuth(app: FastifyInstance, pool: pg.Pool): void {
   app.register(cookie);
   app.register(rateLimit, { global: false });
 
-  // Roda depois que o plugin de cookies já leu o cabeçalho, antes de cada rota.
   app.addHook('preHandler', async (req, reply) => {
-    // Só a API exige login; as telas são públicas. Vale a rota que casou, não o texto do endereço.
     const route = req.routeOptions.url ?? req.url;
     if (!route.startsWith('/api/') || PUBLIC_ROUTES.has(route)) return;
 
@@ -29,7 +27,6 @@ export function registerAuth(app: FastifyInstance, pool: pg.Pool): void {
     if (!session) return reply.code(401).send({ error: 'Não autenticado' });
   });
 
-  // O app.after espera o plugin de limite carregar, para a regra valer nesta rota.
   app.after(() => {
     app.post(
       '/api/login',
@@ -60,7 +57,6 @@ export function registerAuth(app: FastifyInstance, pool: pg.Pool): void {
   });
 
   app.post('/api/logout', async (req, reply) => {
-    // O filtro acima garante que o cookie existe e é válido.
     await deleteSession(pool, hashToken(req.cookies.session!));
     reply.clearCookie('session', { path: '/' });
     return reply.code(204).send();

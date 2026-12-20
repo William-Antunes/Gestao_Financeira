@@ -7,7 +7,6 @@ export function normalizeDescription(text: string): string {
     .trim();
 }
 
-// A ordem importa: "MERCADO LIVRE" precisa vir antes de "MERCADO".
 const KEYWORDS: [RegExp, string][] = [
   [/\bMERCADO ?LIVRE\b/, 'Compras'],
   [/\b(SUPERMERCADO|MERCADO|ATACADAO)\b/, 'Mercado'],
@@ -18,7 +17,6 @@ const KEYWORDS: [RegExp, string][] = [
   [/\b(CINEMA|NETFLIX|SPOTIFY)\b/, 'Lazer'],
 ];
 
-/** Devolve o nome da categoria sugerida, ou null. Recebe a descrição já padronizada. */
 export function suggestCategory(key: string, amount: string): string | null {
   if (!amount.startsWith('-')) return /\bSALARIO\b/.test(key) ? 'Salário' : null;
   return KEYWORDS.find(([pattern]) => pattern.test(key))?.[1] ?? null;

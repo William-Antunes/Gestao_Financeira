@@ -74,7 +74,6 @@ export async function restoreData(pool: pg.Pool, backup: Backup): Promise<void> 
       );
     }
 
-    // O contador de ids não viu os ids gravados acima: precisa ser acertado.
     for (const table of ['categories', 'transactions']) {
       await client.query(
         `SELECT setval(pg_get_serial_sequence('${table}', 'id'), COALESCE(MAX(id), 0) + 1, false) FROM ${table}`,

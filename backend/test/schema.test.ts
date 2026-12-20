@@ -8,11 +8,10 @@ import { resetDb } from './helpers.js';
 const pasta = fileURLToPath(new URL('../migrations', import.meta.url));
 let pool: pg.Pool;
 
-// Códigos de erro do PostgreSQL.
-const OBRIGATORIO = '23502'; // NOT NULL
-const CHAVE_ESTRANGEIRA = '23503'; // REFERENCES
-const REPETIDO = '23505'; // PRIMARY KEY ou UNIQUE
-const CONDICAO = '23514'; // CHECK
+const OBRIGATORIO = '23502';
+const CHAVE_ESTRANGEIRA = '23503';
+const REPETIDO = '23505';
+const CONDICAO = '23514';
 
 async function recusa(sql: string, codigo: string) {
   await expect(pool.query(sql)).rejects.toMatchObject({ code: codigo });
@@ -92,7 +91,6 @@ describe('esquema', () => {
   test('não importa duas vezes a mesma linha do extrato', async () => {
     await pool.query(lancamentoOfx);
     await recusa(lancamentoOfx, REPETIDO);
-    // A segunda compra igual no mesmo dia tem occurrence 2 e deve entrar.
     await pool.query(lancamentoOfx.replace("'1', 1)", "'2', 2)"));
   });
 
