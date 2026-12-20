@@ -33,7 +33,6 @@ export async function createTransaction(pool: pg.Pool, data: NewTransaction): Pr
   return res.rows[0];
 }
 
-// Guarda a escolha para descrições iguais e a aplica aos que ainda estão sem categoria.
 async function learnRule(client: pg.PoolClient, description: string, categoryId: number): Promise<void> {
   const key = normalizeDescription(description);
   await client.query(
@@ -42,7 +41,6 @@ async function learnRule(client: pg.PoolClient, description: string, categoryId:
     [key, categoryId],
   );
 
-  // A padronização é feita no TypeScript, então a comparação também.
   const pending = await client.query('SELECT id, description FROM transactions WHERE category_id IS NULL');
   const ids = pending.rows.filter((t) => normalizeDescription(t.description) === key).map((t) => t.id);
   await client.query('UPDATE transactions SET category_id = $1 WHERE id = ANY($2::int[])', [categoryId, ids]);

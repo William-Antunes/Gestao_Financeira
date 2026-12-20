@@ -22,7 +22,6 @@ export function Lancamentos({ mes, onUnauthorized }: { mes: string; onUnauthoriz
     request<Category[]>('/api/categories').then(setCategorias).catch(falhar);
   }, [carregar, falhar]);
 
-  // Depois de qualquer mudança a lista é recarregada: uma regra pode ter alterado outros lançamentos.
   async function mudar(acao: () => Promise<unknown>) {
     setErro('');
     try {
@@ -96,7 +95,6 @@ interface FormProps {
 
 function Formulario({ mes, atual, categorias, onErro, onFechar, onMudar }: FormProps) {
   const [confirmando, setConfirmando] = useState(false);
-  // Data e valor do extrato ficam travados: se mudassem, a próxima importação criaria o lançamento de novo.
   const doExtrato = atual?.source === 'ofx';
   const hoje = new Date();
   const dataInicial = atual?.date

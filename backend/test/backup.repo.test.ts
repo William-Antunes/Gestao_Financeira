@@ -10,8 +10,6 @@ let pool: pg.Pool;
 beforeEach(async () => { pool = await freshDb(); });
 afterEach(async () => { await pool.end(); });
 
-// Dados com tudo que costuma quebrar uma restauração: categoria renomeada, categoria nova,
-// lançamento do extrato, lançamento manual, regra e um buraco na numeração.
 async function popular(): Promise<void> {
   const [mercado] = await listCategories(pool);
   await renameCategory(pool, mercado.id, 'Supermercado');
@@ -27,7 +25,6 @@ async function popular(): Promise<void> {
   await updateTransaction(pool, id, { categoryId: pets.id });
 }
 
-// Apaga tudo e recria o banco vazio, como seria em uma máquina nova.
 async function bancoNovo(): Promise<void> {
   await pool.end();
   pool = await freshDb();

@@ -18,7 +18,6 @@ export function Resumo({ mes, onMes, onUnauthorized }: Props) {
   const [tentativa, setTentativa] = useState(0);
 
   useEffect(() => {
-    // Ignora a resposta de um mês que já não está na tela.
     let atual = true;
     setEstado({ tipo: 'carregando' });
     request<Summary>(`/api/summary?month=${mes}`)
@@ -42,7 +41,6 @@ export function Resumo({ mes, onMes, onUnauthorized }: Props) {
           <button aria-label="Próximo mês" onClick={() => onMes(shiftMonth(mes, 1))}>›</button>
         </header>
 
-        {/* O tanque fica sempre na tela, para a água deslizar de um mês ao outro. */}
         <section className="tanque">
           <Water level={nivel(estado)} />
           <div className="texto">
@@ -69,7 +67,6 @@ export function Resumo({ mes, onMes, onUnauthorized }: Props) {
   );
 }
 
-// Parte da receita que sobrou: é o nível da água.
 function nivel(estado: Estado): number {
   if (estado.tipo !== 'pronto') return 0;
   const { income, result } = estado.resumo;

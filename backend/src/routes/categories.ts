@@ -23,7 +23,6 @@ const idParams = {
   properties: { id: { type: 'integer' } },
 } as const;
 
-// Nome repetido (23505) vira 409; qualquer outro erro segue adiante e vira 500.
 function replyDuplicateName(error: unknown, reply: FastifyReply) {
   if ((error as { code?: string }).code !== '23505') throw error;
   return reply.code(409).send({ error: 'Já existe uma categoria com esse nome' });

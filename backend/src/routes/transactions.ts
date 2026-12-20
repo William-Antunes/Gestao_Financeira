@@ -32,7 +32,6 @@ const idParams = {
 
 const notFound = { error: 'Lançamento não encontrado' };
 
-// Erros do banco causados por dado ruim viram 400; o resto segue e vira 500.
 function replyBadData(error: unknown, reply: FastifyReply) {
   const code = (error as { code?: string }).code;
   if (code === '23503') return reply.code(400).send({ error: 'Categoria não existe' });

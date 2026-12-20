@@ -1,14 +1,13 @@
 export interface ParsedTransaction {
   fitid: string;
-  date: string; // YYYY-MM-DD
-  amount: string; // "-12.34"
+  date: string;
+  amount: string;
   name: string;
   memo: string;
 }
 
 export class OfxError extends Error {}
 
-// O Inter declara windows-1252, mas pode enviar UTF-8: tenta UTF-8 primeiro.
 function decode(bytes: Uint8Array): string {
   try {
     return new TextDecoder('utf-8', { fatal: true }).decode(bytes);
@@ -25,14 +24,12 @@ function field(block: string, tag: string): string {
 function toDate(raw: string): string {
   const iso = raw.replace(/^(\d{4})(\d{2})(\d{2}).*$/, '$1-$2-$3');
   const date = new Date(`${iso}T00:00:00Z`);
-  // Comparar de volta recusa datas que não existem, como 31/02.
   if (Number.isNaN(date.getTime()) || date.toISOString().slice(0, 10) !== iso) {
     throw new OfxError(`Data inválida no extrato: "${raw}"`);
   }
   return iso;
 }
 
-// O valor é tratado como texto, para não passar por ponto flutuante.
 function toAmount(raw: string): string {
   const parts = raw.match(/^\+?(-?)(\d+)(?:[.,](\d{1,2}))?$/);
   if (!parts) throw new OfxError(`Valor inválido no extrato: "${raw}"`);
@@ -52,5 +49,5 @@ export function parseOfx(bytes: Uint8Array): ParsedTransaction[] {
       name: field(block, 'NAME'),
       memo: field(block, 'MEMO'),
     }))
-    .filter((t) => Number(t.amount) !== 0); // o banco de dados recusa valor zero
+    .filter((t) => Number(t.amount) !== 0);
 }

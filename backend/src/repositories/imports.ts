@@ -3,7 +3,6 @@ import { normalizeDescription, suggestCategory } from '../categorize.js';
 import type { ParsedTransaction } from '../ofx/parse.js';
 import type { ImportResult } from '../types.js';
 
-// Devolve a função que escolhe a categoria: regra salva, depois sugestão, depois nenhuma.
 async function loadCategoryPicker(client: pg.PoolClient) {
   const rules = await client.query('SELECT description_key, category_id FROM category_rules');
   const categories = await client.query('SELECT id, name FROM categories');
@@ -18,7 +17,6 @@ async function loadCategoryPicker(client: pg.PoolClient) {
   };
 }
 
-// Junta a tabela com ela mesma: cada importado novo com os manuais de mesmo valor, até 3 dias dele.
 async function findPossibleDuplicates(
   client: pg.PoolClient,
   importedIds: number[],

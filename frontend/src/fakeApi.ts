@@ -3,7 +3,6 @@ import { vi } from 'vitest';
 export interface Call { method: string; path: string; body: unknown }
 type Reply = [status: number, body?: unknown];
 
-// Troca o fetch por uma API de mentira: a chave é "MÉTODO /caminho".
 export function fakeApi(routes: Record<string, Reply | (() => Reply)>): Call[] {
   const calls: Call[] = [];
   vi.stubGlobal('fetch', async (path: string, init?: RequestInit) => {
